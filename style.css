@@ -1,0 +1,362 @@
+@font-face {
+    font-family: "Orbitron";
+    src: url("fonts/Orbitron-VariableFont_wght.ttf");
+    font-weight: 400 900;
+}
+
+@font-face {
+    font-family: "Nunito";
+    src: url("fonts/Nunito-VariableFont_wght.ttf");
+    font-weight: 200 1000;
+}
+
+@font-face {
+    font-family: "Outfit";
+    src: url("fonts/Outfit-Regular.ttf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "Outfit";
+    src: url("fonts/Outfit-Bold.ttf");
+    font-weight: 700;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/JetBrainsMono-Regular.ttf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: "JetBrains Mono";
+    src: url("fonts/JetBrainsMono-Bold.ttf");
+    font-weight: 700;
+}
+
+.theme-classic {
+    --bg: #1f4e79;
+    --text: white;
+    --accent: #ffaa3c;
+    --accent-hover: #e8932a;
+    --stop: #c0392b;
+    --stop-hover: #a93226;
+    --pause: #5d7fa3;
+    --pause-hover: #4a6a8c;
+    --resume: #27ae60;
+    --resume-hover: #229954;
+    --chip: white;
+    --chip-text: #1f4e79;
+    --chip-hover: #dde7f0;
+    --font: "Segoe UI", Arial, sans-serif;
+    --btn-text: white;
+    --bg-popup: url("backgrounds/bg_classic_popup.png");
+    --bg-done: url("backgrounds/bg_classic_done.png");
+    --clock-face: url("clocks/clock_classic.png");
+    --hand: #E8C27A;
+    --hand-second: #FFAA3C;
+}
+
+.theme-orbit {
+    --bg: #120A2A;
+    --text: #F8E9FF;
+    --accent: #2DE2E6;
+    --accent-hover: #1FC4C8;
+    --stop: #FF3EA5;
+    --stop-hover: #E0288C;
+    --pause: #b9a3e0;
+    --pause-hover: #a08ad0;
+    --resume: #2DE2E6;
+    --resume-hover: #1FC4C8;
+    --chip: #2A1E55;
+    --chip-text: #F8E9FF;
+    --chip-hover: #3A2E70;
+    --font: "Orbitron", "Segoe UI", sans-serif;
+    --btn-text: #120a2a;
+    --bg-popup: url("backgrounds/bg_orbit_popup.png");
+    --bg-done: url("backgrounds/bg_orbit_done.png");
+    --clock-face: url("clocks/clock_orbit.png");
+    --hand: #2DE2E6;
+    --hand-second: #FF3EA5;
+    --min-h: 480px;
+}
+
+.theme-pulse {
+    --bg: #121417;
+    --text: #F3F4F6;
+    --accent: #FF6B5B;
+    --accent-hover: #FF8A7D;
+    --stop: #E04F40;
+    --stop-hover: #C94335;
+    --pause: #8B93A1;
+    --pause-hover: #A3AAB6;
+    --resume: #FF6B5B;
+    --resume-hover: #FF8A7D;
+    --chip: #23272E;
+    --chip-text: #F3F4F6;
+    --chip-hover: #343A44;
+    --font: "Outfit", "Segoe UI", sans-serif;
+    --btn-text: #1A0C0A;
+    --digits: "JetBrains Mono", monospace;
+    --bg-popup: url("backgrounds/bg_pulse_popup.png");
+    --bg-done: url("backgrounds/bg_pulse_done.png");
+    --clock-face: url("clocks/clock_pulse.png");
+    --hand: #F3F4F6;
+    --hand-second: #FF6B5B;
+}
+
+.theme-sprout {
+    --bg: #EDF2EC;
+    --text: #1D2B22;
+    --accent: #2E9E6A;
+    --accent-hover: #1F7A50;
+    --stop: #C97B4A;
+    --stop-hover: #B06A3D;
+    --pause: #5B6B60;
+    --pause-hover: #46544B;
+    --resume: #2E9E6A;
+    --resume-hover: #1F7A50;
+    --chip: #FFFFFF;
+    --chip-text: #1D2B22;
+    --chip-hover: #E3F3E9;
+    --font: "Nunito", "Segoe UI", sans-serif;
+    --btn-text: #FFFFFF;
+    --bg-popup: url("backgrounds/bg_sprout_popup.png");
+    --bg-done: url("backgrounds/bg_sprout_done.png");
+    --clock-face: url("clocks/clock_sprout.png");
+    --hand: #7D563A;
+    --hand-second: #2E9E6A;
+}
+
+body {
+    width: 260px;
+    min-height: var(--min-h, 340px);
+    margin: 0;
+    padding: 20px;
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    background-image: var(--bg-popup);
+    background-size: cover;
+    background-position: center top;
+    text-align: center;
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0 0 12px 0;
+}
+
+#countdown {
+    font-size: 48px;
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 12px;
+    font-family: var(--digits, inherit);
+}
+
+input {
+    width: 80px;
+    padding: 8px;
+    font-size: 18px;
+    text-align: center;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    background-color: var(--chip);
+    color: var(--chip-text);
+}
+
+button {
+    padding: 10px 16px;
+    margin-left: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--accent);
+    color: var(--btn-text);
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button:hover {
+    background-color: var(--accent-hover);
+}
+
+#stop {
+    background-color: var(--stop);
+}
+
+#stop:hover {
+    background-color: var(--stop-hover);
+}
+
+#presets {
+    margin-bottom: 10px;
+}
+
+
+.preset {
+    margin: 0 3px;
+    padding: 6px 10px;
+    font-size: 14px;
+    background-color: var(--chip);
+    color: var(--chip-text);
+}
+
+.preset:hover {
+    background-color: var(--chip-hover);
+}
+
+#pause {
+    background-color: var(--pause);
+}
+
+#pause:hover {
+    background-color: var(--pause-hover);
+}
+
+#resume {
+    background-color: var(--resume);
+}
+
+#resume:hover {
+    background-color: var(--resume-hover);
+}
+
+#orbit {
+    display: none;
+}
+
+.theme-orbit #orbit {
+    display: block;
+}
+
+#theme {
+    margin-top: 10px;
+    padding: 6px 10px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    background-color: var(--chip);
+    color: var(--chip-text);
+    cursor: pointer;
+}
+
+#pulse {
+    display: none;
+}
+
+.theme-pulse #pulse {
+    display: block;
+    margin-bottom: 12px;
+}
+
+#bars {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    margin-top: 6px;
+}
+
+.bar {
+    width: 6px;
+    height: 10px;
+    border-radius: 2px;
+    background-color: var(--accent);
+}
+
+#done-page {
+    background-image: var(--bg-done);
+    background-attachment: fixed;
+    min-height: 0;
+    width: auto;
+    background-position: center;
+}
+
+#sprout {
+    display: none;
+}
+
+.theme-sprout #sprout {
+    display: block;
+}
+
+#forest {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px;
+    margin: 4px 0;
+}
+
+#forest-count {
+    font-size: 12px;
+    margin: 4px 0 8px;
+    opacity: 0.75;
+}
+
+#clock {
+    position: relative;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 8px auto;
+    background-image: var(--clock-face);
+    background-size: contain;
+}
+
+#clock .hands,
+#orbit {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    width: 150px;
+    height: 150px;
+}
+
+#done-page #clock,
+#done-page #clock .hands {
+    display: block;
+}
+
+#tree-box {
+    display: none;
+}
+
+.theme-sprout #tree-box {
+    display: block;
+    position: absolute;
+    left: 35px;
+    top: 62px;
+    width: 100px;
+    height: 75px;
+}
+
+#forest {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    flex-wrap: wrap-reverse;
+    gap: 0;
+    margin: 0;
+}
+
+#forest svg {
+    width: 30px;
+    height: 38px;
+    margin: 0 -5px -12px -5px;
+}
+
+.theme-sprout {
+    padding-bottom: 70px;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+html {
+    scrollbar-width: none;
+}

@@ -1,0 +1,101 @@
+# Focus Session
+
+**A focus timer for Chrome, Brave and Firefox, in 4 styles.**
+
+Set how long you want to work or browse, and Focus Session counts down while you focus. When the time is up, you get a notification, a gentle sound and a small window that tells you it's time for a break.
+
+![Focus Session in its 4 styles: Orbit Nova, Classic, Pulse and Sprout](screenshots/styles.png)
+
+## Styles
+
+| Style | What you see |
+| --- | --- |
+| **Orbit Nova** (default) | A planet travels along a neon orbit while 25 stars fade as time passes. |
+| **Classic** | A timeless watch face with golden hands. |
+| **Pulse** | A heartbeat line and 25 bars that count down your session. |
+| **Sprout** | A tree grows from a seed while you work. Finish the session and it joins your forest. |
+
+Every style has its own colours, font, background and a real-time clock.
+
+## Grow your own forest (Sprout)
+
+- Every completed session adds a new tree to your forest.
+- Each tree is different from the one before it.
+- Stopping early doesn't count: the forest shows the work you really finished.
+- Every 25 trees make a full forest, and Focus Session counts how many forests you have grown.
+
+![The Sprout style: a tree grows while you work and joins your forest when time is up](screenshots/forest.png)
+
+## Features
+
+- Quick presets: 5, 15, 25 and 50 minutes, or any time you choose
+- Start, Pause, Resume and Stop
+- Real-time clock in every style and in both windows
+- Desktop notification and sound when time is up
+- Remembers your favourite style
+- Keeps running even when the popup is closed
+- Works offline: fonts and images are included in the extension
+
+## Privacy
+
+Focus Session collects no personal data and makes no network requests. Your settings and your forest are stored only on your own device, with `chrome.storage.local`.
+
+## Install (developer mode)
+
+First, download this repository (**Code → Download ZIP**) and unzip it.
+
+**Chrome / Brave / Edge**
+
+1. Open `chrome://extensions` (or `brave://extensions`).
+2. Turn on **Developer mode** (top right).
+3. Click **Load unpacked** and choose the unzipped folder (the one with `manifest.json` inside).
+4. Pin Focus Session to your toolbar and click its icon.
+
+**Firefox**
+
+1. Open `about:debugging` and click **This Firefox**.
+2. Click **Load Temporary Add-on…** and choose the `manifest.json` file.
+3. Pin Focus Session from the extensions menu (🧩). Temporary add-ons are removed when Firefox closes.
+
+## Built with
+
+- HTML, CSS and JavaScript
+- Chrome Extensions Manifest V3: `alarms`, `notifications`, `storage`
+- One codebase for Chromium browsers and Firefox (`service_worker` + `scripts` background, Firefox `gecko` settings)
+- SVG for the orbit, the pulse line, the clock hands and the trees
+
+## Project structure
+
+```
+focus-session/
+├── manifest.json     the extension's name, version and permissions
+├── popup.html        the popup window
+├── popup.js          timer logic, styles, orbit, bars, tree and forest
+├── done.html         the "Time is up!" window
+├── done.js           sound, OK button and forest in the "Time is up!" window
+├── background.js     alarm, notification, new tree
+├── clock.js          real-time clock (shared)
+├── trees.js          the 5 kinds of trees (shared)
+├── style.css         the 4 styles and the layout
+├── backgrounds/      background images
+├── clocks/           clock faces
+├── fonts/            fonts and their licences
+├── screenshots/      images for this README
+├── README.md
+├── icon_focus.png
+└── sound_2_marimba.wav
+```
+
+## Roadmap
+
+- 3 more styles
+- More settings
+- Analog clock option
+
+## Credits
+
+Fonts: [Orbitron](https://fonts.google.com/specimen/Orbitron), [Outfit](https://fonts.google.com/specimen/Outfit), [JetBrains Mono](https://fonts.google.com/specimen/JetBrains+Mono) and [Nunito](https://fonts.google.com/specimen/Nunito), all under the SIL Open Font License (see the `fonts` folder).
+
+---
+
+Made by [toni-zisos](https://github.com/toni-zisos) while learning to code.

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Focus Session</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="theme-orbit">
+    <h1>Focus Session</h1>
+    <div id="clock">
+        <svg id="orbit" width="150" height="150" viewBox="0 0 140 140">
+            <ellipse cx="70" cy="70" rx="60" ry="26" fill="none" stroke="#FF3EA5" stroke-width="1.5" opacity="0.6" />
+            <circle cx="70" cy="70" r="20" fill="#2A1E55" stroke="#FF3EA5" stroke-width="2" />
+            <g id="dots"></g>
+            <circle id="planet" cx="70" cy="44" r="8" fill="#FFB86B" />
+        </svg>
+        <svg id="tree-box" width="160" height="120" viewBox="0 0 160 120">
+            <ellipse cx="80" cy="108" rx="60" ry="8" fill="#CFE7D7" />
+            <g id="tree"></g>
+        </svg>
+        <svg class="hands" viewBox="-100 -100 200 200">
+            <line id="hour-hand" x1="0" y1="8" x2="0" y2="-42" stroke-width="5" stroke-linecap="round"
+                style="stroke: var(--hand)" />
+            <line id="minute-hand" x1="0" y1="10" x2="0" y2="-64" stroke-width="3.5" stroke-linecap="round"
+                style="stroke: var(--hand)" />
+            <line id="second-hand" x1="0" y1="14" x2="0" y2="-72" stroke-width="1.5" stroke-linecap="round"
+                style="stroke: var(--hand-second)" />
+            <circle r="4" style="fill: var(--hand-second)" />
+        </svg>
+    </div>
+    <div id="sprout">
+        <div id="forest"></div>
+        <p id="forest-count"></p>
+    </div>
+    <div id="countdown">00:00</div>
+    <div id="pulse">
+        <svg width="220" height="40" viewBox="0 0 244 40">
+            <path d="M0 20 L70 20 L80 6 L92 34 L104 12 L112 20 L244 20" fill="none" stroke="#FF6B5B" stroke-width="2.5"
+                stroke-linejoin="round" stroke-linecap="round" />
+        </svg>
+        <div id="bars"></div>
+    </div>
+    <div id="setup">
+        <p>How many minutes?</p>
+        <div id="presets">
+            <button class="preset">5</button>
+            <button class="preset">15</button>
+            <button class="preset">25</button>
+            <button class="preset">50</button>
+        </div>
+        <input type="number" id="minutes" min="1" step="0.5">
+        <button id="start">Start</button>
+    </div>
+    <button id="pause">Pause</button>
+    <button id="stop">Stop</button>
+    <button id="resume">Resume</button>
+
+    <p id="message"></p>
+    <select id="theme">
+        <option value="theme-orbit">Orbit Nova</option>
+        <option value="theme-classic">Classic</option>
+        <option value="theme-pulse">Pulse</option>
+        <option value="theme-sprout">Sprout</option>
+    </select>
+    <script src="trees.js"></script>
+    <script src="clock.js"></script>
+    <script src="popup.js"></script>
+</body>
+</html>
