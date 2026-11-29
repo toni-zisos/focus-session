@@ -2,6 +2,8 @@
 
 **A focus timer for Chrome, Brave and Firefox, in 4 styles.**
 
+[![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/focus-session/anockleojhpmfeagebgiinobigekcfko) [![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-Install-FF7139?logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/focus-session/)
+
 Set how long you want to work or browse, and Focus Session counts down while you focus. When the time is up, you get a notification, a gentle sound and a small window that tells you it's time for a break.
 
 ![Focus Session in its 4 styles: Orbit Nova, Classic, Pulse and Sprout](screenshots/styles.png)
@@ -38,9 +40,14 @@ Every style has its own colours, font, background and a real-time clock.
 
 ## Privacy
 
-Focus Session collects no personal data and makes no network requests. Your settings and your forest are stored only on your own device, with `chrome.storage.local`.
+Focus Session collects no personal data and makes no network requests. Your settings and your forest are stored only on your own device, with `chrome.storage.local`. Read the full [privacy policy](PRIVACY.md).
 
-## Install (developer mode)
+## Install
+
+- **Chrome / Brave / Edge:** [Chrome Web Store](https://chromewebstore.google.com/detail/focus-session/anockleojhpmfeagebgiinobigekcfko)
+- **Firefox:** [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/focus-session/)
+
+## Install from source (developer mode)
 
 First, download this repository (**Code → Download ZIP**) and unzip it.
 
