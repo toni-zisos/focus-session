@@ -1,12 +1,19 @@
 # Focus Session
 
-**A focus timer for Chrome, Brave and Firefox, in 4 styles.**
+**A focus timer with Pomodoro mode for Chrome, Brave and Firefox, in 4 styles.**
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/focus-session/anockleojhpmfeagebgiinobigekcfko) [![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-Install-FF7139?logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/focus-session/)
 
 Set how long you want to work or browse, and Focus Session counts down while you focus. When the time is up, you get a notification, a gentle sound and a small window that tells you it's time for a break.
 
 ![Focus Session in its 4 styles: Orbit Nova, Classic, Pulse and Sprout](screenshots/styles.png)
+
+## What's new in 1.1
+
+- **Pomodoro mode:** 4 rounds of 25 minutes focus, with a 5-minute break after each round and a 15-minute break after round 4.
+- You decide when each break and each new round starts, with the **Start break** and **Continue** buttons.
+- A label shows your current round or break.
+- Every finished focus round adds a tree to your forest. Breaks don't.
 
 ## Styles
 
@@ -32,6 +39,8 @@ Every style has its own colours, font, background and a real-time clock.
 
 - Quick presets: 5, 15, 25 and 50 minutes, or any time you choose
 - Start, Pause, Resume and Stop
+- Pomodoro mode: 4 rounds of 25 minutes focus, with 5-minute breaks and a 15-minute break after round 4
+- You choose when each break and each new round starts
 - Real-time clock in every style and in both windows
 - Desktop notification and sound when time is up
 - Remembers your favourite style
@@ -77,9 +86,9 @@ First, download this repository (**Code → Download ZIP**) and unzip it.
 focus-session/
 ├── manifest.json     the extension's name, version and permissions
 ├── popup.html        the popup window
-├── popup.js          timer logic, styles, orbit, bars, tree and forest
+├── popup.js          timer logic, Pomodoro, styles, orbit, bars, tree and forest
 ├── done.html         the "Time is up!" window
-├── done.js           sound, OK button and forest in the "Time is up!" window
+├── done.js           sound, buttons (OK, Start break, Continue) and forest
 ├── background.js     alarm, notification, new tree
 ├── clock.js          real-time clock (shared)
 ├── trees.js          the 5 kinds of trees (shared)
@@ -96,7 +105,8 @@ focus-session/
 ## Roadmap
 
 - 3 more styles
-- More settings
+- Custom Pomodoro durations and more settings
+- Notes, so you remember what you were doing after a break
 - Analog clock option
 
 ## Credits
