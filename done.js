@@ -11,6 +11,52 @@ okButton.addEventListener("click", function () {
     window.close();
 });
 
+const startBreakButton = document.getElementById("start-break");
+const continueButton = document.getElementById("continue");
+const next = new URLSearchParams(location.search).get("next");
+
+okButton.style.display = "none";
+startBreakButton.style.display = "none";
+continueButton.style.display = "none";
+
+if (next === "break") {
+    startBreakButton.style.display = "inline-block";
+} else if (next === "focus") {
+    document.getElementById("title").textContent = "Break is over!";
+    document.title = "Break is over!";
+    document.getElementById("text").textContent = "Ready for the next round?";
+    continueButton.style.display = "inline-block";
+} else {
+    okButton.style.display = "inline-block";
+}
+
+function startPhase(phase, round, minutes) {
+    chrome.storage.local.set({ phase: phase, round: round, total: minutes * 60 * 1000 }, function () {
+        chrome.alarms.create("timer", { delayInMinutes: minutes });
+        window.close();
+    });
+}
+
+startBreakButton.addEventListener("click", function () {
+    chrome.storage.local.get("round", function (data) {
+        let minutes = 5;
+        if (data.round === 4) {
+            minutes = 15;
+        }
+        startPhase("break", data.round, minutes);
+    });
+});
+
+continueButton.addEventListener("click", function () {
+    chrome.storage.local.get("round", function (data) {
+        let nextRound = data.round + 1;
+        if (nextRound > 4) {
+            nextRound = 1;
+        }
+        startPhase("focus", nextRound, 25);
+    });
+});
+
 const forestBox = document.getElementById("forest");
 const forestCount = document.getElementById("forest-count");
 

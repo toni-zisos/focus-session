@@ -14,6 +14,8 @@ const barsBox = document.getElementById("bars");
 const treeGroup = document.getElementById("tree");
 const forestBox = document.getElementById("forest");
 const forestCount = document.getElementById("forest-count");
+const pomodoroButton = document.getElementById("pomodoro");
+const phaseText = document.getElementById("phase");
 
 for (let i = 0; i < 25; i++) {
     const angle = i / 25 * 2 * Math.PI;
@@ -46,6 +48,7 @@ function startTimer(minutes) {
     message.textContent = "Timer: " + minutes + " minutes";
     chrome.alarms.create("timer", { delayInMinutes: minutes }, updateCountdown);
     chrome.storage.local.set({ total: minutes * 60 * 1000 });
+    chrome.storage.local.remove(["pomodoro", "phase", "round"]);
 }
 
 button.addEventListener("click", function () {
@@ -58,8 +61,15 @@ for (const preset of presetButtons) {
     });
 }
 
+pomodoroButton.addEventListener("click", function () {
+    message.textContent = "";
+    chrome.storage.local.set({ pomodoro: true, phase: "focus", round: 1, total: 25 * 60 * 1000 }, function () {
+        chrome.alarms.create("timer", { delayInMinutes: 25 }, updateCountdown);
+    });
+});
+
 stopButton.addEventListener("click", function () {
-    chrome.storage.local.remove("paused", function () {
+    chrome.storage.local.remove(["paused", "pomodoro", "phase", "round"], function () {
         chrome.alarms.clear("timer", updateCountdown);
     });
     message.textContent = "Timer stopped";
@@ -91,7 +101,7 @@ function formatTime(seconds) {
 }
 
 function drawOrbit(remainingMs) {
-    chrome.storage.local.get(["total", "trees", "forests"], function (data) {
+    chrome.storage.local.get(["total", "trees", "forests", "pomodoro", "phase", "round"], function (data) {
         let fraction = 1;
         if (remainingMs !== null && data.total) {
             fraction = remainingMs / data.total;
@@ -121,10 +131,23 @@ function drawOrbit(remainingMs) {
         planet.setAttribute("cx", 70 + 60 * Math.sin(angle));
         planet.setAttribute("cy", 70 - 26 * Math.cos(angle));
 
+        if (data.pomodoro && remainingMs !== null) {
+            if (data.phase === "break") {
+                phaseText.textContent = "Break";
+            } else {
+                phaseText.textContent = "Focus - round " + data.round + "/4";
+            }
+        } else {
+            phaseText.textContent = "";
+        }
+
         const grow = 0.15 + 0.85 * (1 - fraction);
         const type = treeTypes[(data.trees || 0) % treeTypes.length];
         drawSvg(treeGroup, '<g transform="translate(80 108) scale(' + grow + ')">'
             + treeShape(type) + '</g>');
+        if (data.pomodoro && data.phase === "break" && remainingMs !== null) {
+            drawSvg(treeGroup, "");
+        }
 
         const trees = data.trees || 0;
         let mini = "";
