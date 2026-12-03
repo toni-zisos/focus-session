@@ -16,6 +16,7 @@ const forestBox = document.getElementById("forest");
 const forestCount = document.getElementById("forest-count");
 const pomodoroButton = document.getElementById("pomodoro");
 const phaseText = document.getElementById("phase");
+const pomodoroPresets = document.querySelectorAll(".pomodoro-preset");
 
 for (let i = 0; i < 25; i++) {
     const angle = i / 25 * 2 * Math.PI;
@@ -48,7 +49,7 @@ function startTimer(minutes) {
     message.textContent = "Timer: " + minutes + " minutes";
     chrome.alarms.create("timer", { delayInMinutes: minutes }, updateCountdown);
     chrome.storage.local.set({ total: minutes * 60 * 1000 });
-    chrome.storage.local.remove(["pomodoro", "phase", "round"]);
+    chrome.storage.local.remove(["pomodoro", "phase", "round", "focusMinutes"]);
 }
 
 button.addEventListener("click", function () {
@@ -62,14 +63,22 @@ for (const preset of presetButtons) {
 }
 
 pomodoroButton.addEventListener("click", function () {
-    message.textContent = "";
-    chrome.storage.local.set({ pomodoro: true, phase: "focus", round: 1, total: 25 * 60 * 1000 }, function () {
-        chrome.alarms.create("timer", { delayInMinutes: 25 }, updateCountdown);
-    });
+    setup.classList.toggle("pomodoro-open");
 });
 
+for (const preset of pomodoroPresets) {
+    preset.addEventListener("click", function () {
+        const focus = Number(preset.textContent);
+        message.textContent = "";
+        setup.classList.remove("pomodoro-open");
+        chrome.storage.local.set({ pomodoro: true, phase: "focus", round: 1, focusMinutes: focus, total: focus * 60 * 1000 }, function () {
+            chrome.alarms.create("timer", { delayInMinutes: focus }, updateCountdown);
+        });
+    });
+}
+
 stopButton.addEventListener("click", function () {
-    chrome.storage.local.remove(["paused", "pomodoro", "phase", "round"], function () {
+    chrome.storage.local.remove(["paused", "pomodoro", "phase", "round", "focusMinutes"], function () {
         chrome.alarms.clear("timer", updateCountdown);
     });
     message.textContent = "Timer stopped";

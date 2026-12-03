@@ -38,8 +38,11 @@ function startPhase(phase, round, minutes) {
 }
 
 startBreakButton.addEventListener("click", function () {
-    chrome.storage.local.get("round", function (data) {
+    chrome.storage.local.get(["round", "focusMinutes"], function (data) {
         let minutes = 5;
+        if (data.focusMinutes >= 50) {
+            minutes = 10;
+        }
         if (data.round === 4) {
             minutes = 15;
         }
@@ -48,12 +51,12 @@ startBreakButton.addEventListener("click", function () {
 });
 
 continueButton.addEventListener("click", function () {
-    chrome.storage.local.get("round", function (data) {
+    chrome.storage.local.get(["round", "focusMinutes"], function (data) {
         let nextRound = data.round + 1;
         if (nextRound > 4) {
             nextRound = 1;
         }
-        startPhase("focus", nextRound, 25);
+        startPhase("focus", nextRound, data.focusMinutes || 25);
     });
 });
 

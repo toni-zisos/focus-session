@@ -204,7 +204,7 @@ button:hover {
 }
 
 
-.preset {
+.preset, .pomodoro-preset {
     margin: 0 3px;
     padding: 6px 10px;
     font-size: 14px;
@@ -212,8 +212,21 @@ button:hover {
     color: var(--chip-text);
 }
 
-.preset:hover {
+.preset:hover, .pomodoro-preset:hover {
     background-color: var(--chip-hover);
+}
+
+#pomodoro-presets {
+    display: none;
+    margin-bottom: 10px;
+}
+
+#setup.pomodoro-open #presets {
+    display: none;
+}
+
+#setup.pomodoro-open #pomodoro-presets {
+    display: block;
 }
 
 #pomodoro {
