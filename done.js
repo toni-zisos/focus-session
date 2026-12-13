@@ -1,7 +1,10 @@
 const okButton = document.getElementById("ok");
 
-chrome.storage.local.get("theme", function (data) {
+chrome.storage.local.get(["theme", "note"], function (data) {
     document.body.className = data.theme || "theme-orbit";
+    if (data.note) {
+        document.getElementById("done-note").textContent = "📝 " + data.note;
+    }
 });
 
 const sound = new Audio("sound_2_marimba.wav");
@@ -9,6 +12,12 @@ sound.play();
 
 okButton.addEventListener("click", function () {
     window.close();
+});
+
+const notesButton = document.getElementById("notes-button");
+
+notesButton.addEventListener("click", function () {
+    chrome.windows.create({ url: "notes.html", type: "popup", width: 400, height: 400 });
 });
 
 const startBreakButton = document.getElementById("start-break");
