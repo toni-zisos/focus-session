@@ -6,7 +6,7 @@ Focus Session is a focus timer browser extension made by [toni-zisos](https://gi
 
 ## Data we collect
 
-**None.** Focus Session does not collect, store, send or share any personal data.
+**None.** Focus Session does not collect, send or share any personal data.
 
 ## What is saved on your computer
 
@@ -15,6 +15,7 @@ The extension saves a few settings only on your own computer, using the browser'
 - the style you chose
 - the state of the timer
 - the number of trees in your forest
+- the note you write in the Notes window
 
 This information never leaves your computer. It is not sent to any server, and nobody else can see it.
 
