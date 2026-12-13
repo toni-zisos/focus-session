@@ -6,7 +6,7 @@
 
 Set how long you want to work or browse, and Focus Session counts down while you focus. When the time is up, you get a notification, a gentle sound and a small window that tells you it's time for a break.
 
-![Focus Session in its 4 styles: Orbit Nova, Classic, Pulse and Sprout](screenshots/styles.png)
+![Focus Session in its 5 styles: Orbit Nova, Classic, Pulse, Sprout and Ocean](screenshots/styles.png)
 
 ## What's new in 1.2
 
