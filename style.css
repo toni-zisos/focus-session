@@ -128,6 +128,29 @@
     --hand-second: #2E9E6A;
 }
 
+.theme-ocean {
+    --bg: #062440;
+    --text: #E6FBFD;
+    --accent: #4DD9E6;
+    --accent-hover: #2FC1CF;
+    --stop: #FF7A6B;
+    --stop-hover: #E8604F;
+    --pause: #6F9BB8;
+    --pause-hover: #5A87A5;
+    --resume: #4DD9E6;
+    --resume-hover: #2FC1CF;
+    --chip: #0E3A5C;
+    --chip-text: #E6FBFD;
+    --chip-hover: #16507A;
+    --font: "Nunito", "Segoe UI", sans-serif;
+    --btn-text: #031122;
+    --bg-popup: url("backgrounds/bg_ocean_popup.png");
+    --bg-done: url("backgrounds/bg_ocean_done.png");
+    --clock-face: url("clocks/clock_ocean.png");
+    --hand: #BAF4F7;
+    --hand-second: #FF7A6B;
+}
+
 body {
     width: 260px;
     min-height: var(--min-h, 340px);
