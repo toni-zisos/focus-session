@@ -407,7 +407,8 @@ html {
     margin: 8px 0 0 0;
 }
 
-#notes-button {
+#notes-button,
+#settings-button {
     position: absolute;
     top: 10px;
     right: 10px;
@@ -417,8 +418,14 @@ html {
     background-color: var(--chip);
 }
 
-#notes-button:hover {
+#notes-button:hover,
+#settings-button:hover {
     background-color: var(--chip-hover);
+}
+
+#settings-button {
+    right: auto;
+    left: 10px;
 }
 
 #notes-page {
@@ -459,4 +466,21 @@ html {
 
 #done-note:empty {
     display: none;
+}
+
+#options-page {
+    min-height: 0;
+}
+
+.option {
+    display: block;
+    margin: 12px 0;
+    text-align: left;
+    cursor: pointer;
+}
+
+.option input {
+    width: auto;
+    margin: 0 8px 0 0;
+    accent-color: var(--accent);
 }

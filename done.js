@@ -8,7 +8,11 @@ chrome.storage.local.get(["theme", "note"], function (data) {
 });
 
 const sound = new Audio("sound_2_marimba.wav");
-sound.play();
+chrome.storage.local.get("sound", function (data) {
+    if (data.sound !== false) {
+        sound.play();
+    }
+});
 
 okButton.addEventListener("click", function () {
     window.close();
