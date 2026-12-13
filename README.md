@@ -1,12 +1,20 @@
 # Focus Session
 
-**A focus timer with Pomodoro mode for Chrome, Brave and Firefox, in 4 styles.**
+**A focus timer with Pomodoro mode for Chrome, Brave and Firefox, in 5 styles.**
 
 [![Chrome Web Store](https://img.shields.io/badge/Chrome_Web_Store-Install-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/focus-session/anockleojhpmfeagebgiinobigekcfko) [![Firefox Add-ons](https://img.shields.io/badge/Firefox_Add--ons-Install-FF7139?logo=firefoxbrowser&logoColor=white)](https://addons.mozilla.org/en-US/firefox/addon/focus-session/)
 
 Set how long you want to work or browse, and Focus Session counts down while you focus. When the time is up, you get a notification, a gentle sound and a small window that tells you it's time for a break.
 
 ![Focus Session in its 4 styles: Orbit Nova, Classic, Pulse and Sprout](screenshots/styles.png)
+
+## What's new in 1.2
+
+- **Choose your Pomodoro length:** 15, 25, 30, 50 or 60 minutes. Sessions of 50 and 60 minutes get a 10-minute break.
+- **Notes:** write what you are working on with the 📝 button. Your note appears again when the time is up, so you know where you left off.
+- **Badge:** the extension icon shows how many minutes are left.
+- **Settings page (⚙️):** turn the sound and the badge on or off.
+- **New style: Ocean**, calm deep blue with bubbles and waves.
 
 ## What's new in 1.1
 
@@ -23,6 +31,7 @@ Set how long you want to work or browse, and Focus Session counts down while you
 | **Classic** | A timeless watch face with golden hands. |
 | **Pulse** | A heartbeat line and 25 bars that count down your session. |
 | **Sprout** | A tree grows from a seed while you work. Finish the session and it joins your forest. |
+| **Ocean** | Calm deep blue water with light rays, bubbles and waves. |
 
 Every style has its own colours, font, background and a real-time clock.
 
@@ -39,13 +48,16 @@ Every style has its own colours, font, background and a real-time clock.
 
 - Quick presets: 5, 15, 25 and 50 minutes, or any time you choose
 - Start, Pause, Resume and Stop
-- Pomodoro mode: 4 rounds of 25 minutes focus, with 5-minute breaks and a 15-minute break after round 4
+- Pomodoro mode: 4 rounds of 15, 25, 30, 50 or 60 minutes, with short breaks and a 15-minute break after round 4
 - You choose when each break and each new round starts
 - Real-time clock in every style and in both windows
 - Desktop notification and sound when time is up
 - Remembers your favourite style
 - Keeps running even when the popup is closed
 - Works offline: fonts and images are included in the extension
+- Notes window to remember what you are working on
+- Minutes left on the extension icon (badge)
+- Settings page: sound and badge on or off
 
 ## Privacy
 
@@ -88,11 +100,15 @@ focus-session/
 ├── popup.html        the popup window
 ├── popup.js          timer logic, Pomodoro, styles, orbit, bars, tree and forest
 ├── done.html         the "Time is up!" window
-├── done.js           sound, buttons (OK, Start break, Continue) and forest
-├── background.js     alarm, notification, new tree
+├── done.js           sound, note, buttons (OK, Start break, Continue) and forest
+├── notes.html        the Notes window
+├── notes.js          saves your note
+├── options.html      the settings page
+├── options.js        sound and badge settings
+├── background.js     alarm, notification, new tree, badge
 ├── clock.js          real-time clock (shared)
 ├── trees.js          the 5 kinds of trees (shared)
-├── style.css         the 4 styles and the layout
+├── style.css         the 5 styles and the layout
 ├── backgrounds/      background images
 ├── clocks/           clock faces
 ├── fonts/            fonts and their licences
@@ -104,9 +120,10 @@ focus-session/
 
 ## Roadmap
 
-- 3 more styles
-- Custom Pomodoro durations and more settings
-- Notes, so you remember what you were doing after a break
+- 2 more styles
+- Statistics and a daily goal
+- Keyboard shortcut
+- Greek language
 - Analog clock option
 
 ## Credits
