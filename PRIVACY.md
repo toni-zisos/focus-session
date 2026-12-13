@@ -1,6 +1,6 @@
 # Privacy Policy for Focus Session
 
-Last updated: November 28, 2026
+Last updated: December 13, 2026
 
 Focus Session is a focus timer browser extension made by [toni-zisos](https://github.com/toni-zisos).
 
@@ -16,6 +16,7 @@ The extension saves a few settings only on your own computer, using the browser'
 - the state of the timer
 - the number of trees in your forest
 - the note you write in the Notes window
+- your sound and badge settings
 
 This information never leaves your computer. It is not sent to any server, and nobody else can see it.
 
