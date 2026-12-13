@@ -17,6 +17,7 @@ const forestCount = document.getElementById("forest-count");
 const pomodoroButton = document.getElementById("pomodoro");
 const phaseText = document.getElementById("phase");
 const pomodoroPresets = document.querySelectorAll(".pomodoro-preset");
+const notesButton = document.getElementById("notes-button");
 
 for (let i = 0; i < 25; i++) {
     const angle = i / 25 * 2 * Math.PI;
@@ -76,6 +77,10 @@ for (const preset of pomodoroPresets) {
         });
     });
 }
+
+notesButton.addEventListener("click", function () {
+    chrome.windows.create({ url: "notes.html", type: "popup", width: 400, height: 400 });
+});
 
 stopButton.addEventListener("click", function () {
     chrome.storage.local.remove(["paused", "pomodoro", "phase", "round", "focusMinutes"], function () {

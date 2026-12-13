@@ -204,7 +204,8 @@ button:hover {
 }
 
 
-.preset, .pomodoro-preset {
+.preset,
+.pomodoro-preset {
     margin: 0 3px;
     padding: 6px 10px;
     font-size: 14px;
@@ -212,7 +213,8 @@ button:hover {
     color: var(--chip-text);
 }
 
-.preset:hover, .pomodoro-preset:hover {
+.preset:hover,
+.pomodoro-preset:hover {
     background-color: var(--chip-hover);
 }
 
@@ -403,4 +405,43 @@ html {
 
 #message {
     margin: 8px 0 0 0;
+}
+
+#notes-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    margin: 0;
+    padding: 4px 6px;
+    font-size: 16px;
+    background-color: var(--chip);
+}
+
+#notes-button:hover {
+    background-color: var(--chip-hover);
+}
+
+#notes-page {
+    width: auto;
+    min-height: 0;
+    background-image: var(--bg-done);
+    background-position: center;
+}
+
+#note {
+    width: 100%;
+    height: 220px;
+    box-sizing: border-box;
+    padding: 10px;
+    font-size: 15px;
+    font-family: inherit;
+    border: none;
+    border-radius: 8px;
+    resize: none;
+    background-color: var(--chip);
+    color: var(--chip-text);
+}
+
+#notes-page h1 {
+    font-size: 16px;
 }
